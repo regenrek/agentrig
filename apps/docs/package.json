@@ -51,7 +51,7 @@
     "typescript": "^5.9.3",
     "unplugin-icons": "^23.0.1",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.1.24",
-    "vite-plus": "0.1.24",
+    "vite-plus": "1.5.1",
     "vite-tsconfig-paths": "latest",
     "workerd": "^1.20260317.1",
     "wrangler": "^4.78.0"
