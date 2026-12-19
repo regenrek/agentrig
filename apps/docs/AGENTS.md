@@ -1,32 +1,22 @@
 # AgentRig Docs App
 
-TanStack Start on Cloudflare Workers via Alchemy.
+TanStack Start on Cloudflare Workers, built with the Cloudflare Vite plugin and deployed with Wrangler.
 
 ## Quick commands
 ```sh
-pnpm deploy   # alchemy deploy
-pnpm dev      # alchemy dev
-pnpm destroy  # alchemy destroy
+pnpm dev                          # vp dev --port 5174 (local workerd runtime)
+pnpm build                        # vp build
+pnpm exec wrangler deploy --dry-run  # after a build: validate the upload without contacting Cloudflare
+pnpm run deploy                   # vp build && wrangler deploy (production)
 ```
 
-## Alchemy CLI (core)
-```sh
-alchemy deploy [script] [--stage <name>] [--profile <name>] [--env-file <path>] [--watch] [--force] [--adopt]
-alchemy dev [script]    [--stage <name>] [--profile <name>] [--env-file <path>] [--force] [--adopt]
-alchemy run [script]    [--stage <name>] [--profile <name>] [--env-file <path>] [--watch]
-alchemy destroy [script] [--stage <name>] [--profile <name>] [--env-file <path>]
-```
+## Deployment
+`wrangler.jsonc` is the only deployment: the Worker `agentrig-docs-prod` on the custom domain
+`docs.agentrig.ai`. There are no preview or stage deployments. `workers_dev`, `preview_urls` and the
+domain's `previews_enabled` are `false`, so the docs have no `workers.dev` or Preview URL.
 
-## Runtime equivalent
-```sh
-bun|tsx ./alchemy.run.ts [--dev|--read|--destroy|--stage <name>]
-```
-
-## Required env (.env.local)
-`VITE_BASE_URL`, `SITE_URL`, `ALCHEMY_PASSWORD`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `STAGE`
+## Env (.env.local, optional)
+`VITE_BASE_URL`, `SITE_URL`
 
 ## Cloudflare auth
-`npx wrangler login` or `alchemy login`
-
-## Infra entrypoint
-`alchemy.run.ts` (TanStackStart + KV + prod domains)
+`pnpm exec wrangler login`, or `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the shell.

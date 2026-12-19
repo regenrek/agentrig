@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "agentrig-docs-prod",
+  "main": "@tanstack/react-start/server-entry",
+  "compatibility_date": "2026-04-24",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  // The Cloudflare Vite plugin sets the asset directory to the client build output.
+  "assets": {
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Production is served only on the custom domain: no workers.dev URL and no Preview URLs.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "docs.agentrig.ai",
+      "custom_domain": true,
+      "previews_enabled": false
+    }
+  ],
+  "observability": { "enabled": true }
+}

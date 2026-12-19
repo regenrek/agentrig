@@ -37,7 +37,7 @@ export default defineConfig({
         cwd: 'packages/cli',
       },
       'repo:docs:dev': {
-        command: 'alchemy dev',
+        command: 'vp dev --port 5174',
         cwd: 'apps/docs',
       },
       'repo:docs:build': {
