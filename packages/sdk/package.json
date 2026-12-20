@@ -43,7 +43,7 @@
   "dependencies": {
     "@zip.js/zip.js": "^2.8.26",
     "yaml": "^2.8.4",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
