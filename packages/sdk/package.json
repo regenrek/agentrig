@@ -49,7 +49,7 @@
     "@types/node": "^25.5.0",
     "typescript": "^5.9.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.1.24",
-    "vite-plus": "0.1.24"
+    "vite-plus": "1.5.1"
   },
   "engines": {
     "node": ">=18"
