@@ -1,12 +1,13 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "agentrig-docs-prod",
-  "main": "@tanstack/react-start/server-entry",
   "compatibility_date": "2026-04-24",
-  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
-  // The Cloudflare Vite plugin sets the asset directory to the client build output.
+  // Static site only: no Worker script and no bindings. `vp build` prerenders every page,
+  // the search index and `_redirects` into dist/client. There is no SPA fallback, so
+  // unknown paths return 404. Always pass `--config wrangler.jsonc` so Wrangler never
+  // follows a stale generated `.wrangler/deploy/config.json` redirect.
   "assets": {
-    "binding": "ASSETS",
+    "directory": "./dist/client",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
@@ -19,6 +20,5 @@
       "custom_domain": true,
       "previews_enabled": false
     }
-  ],
-  "observability": { "enabled": true }
+  ]
 }

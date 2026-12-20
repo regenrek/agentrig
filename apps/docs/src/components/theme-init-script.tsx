@@ -1,17 +1,13 @@
+import { THEME_STORAGE_KEY } from "@/lib/theme"
+
 export function ThemeInitScript() {
   const script = `(() => {
     try {
-      const COOKIE = "agentrig-theme";
       let theme = null;
 
       try {
-        theme = localStorage.getItem(COOKIE);
+        theme = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
       } catch (_) {}
-
-      if (!theme) {
-        const match = document.cookie.match(new RegExp("(?:^|; )" + COOKIE + "=([^;]*)"));
-        theme = match ? decodeURIComponent(match[1]) : null;
-      }
 
       if (theme !== "light" && theme !== "dark") {
         theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

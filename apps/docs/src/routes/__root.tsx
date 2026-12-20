@@ -9,10 +9,9 @@ import { RootProvider } from "fumadocs-ui/provider/tanstack";
 import appCss from "@/styles/app.css?url";
 import { ThemeInitScript } from "@/components/theme-init-script";
 import { ThemeProvider } from "@/components/theme-provider";
-import { getTheme, type Theme } from "@/lib/theme";
+import { SEARCH_INDEX_PATH } from "@/lib/search";
 
 export const Route = createRootRoute({
-  loader: () => getTheme(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -33,20 +32,21 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const initial = Route.useLoaderData() as Theme;
+  // The inline theme script sets the light or dark class before the first paint.
   return (
-    <html
-      lang="en"
-      className={initial === "system" ? "" : initial}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <ThemeInitScript />
         <HeadContent />
       </head>
       <body className="flex min-h-screen flex-col">
-        <ThemeProvider initial={initial}>
-          <RootProvider theme={{ enabled: false }}>{children}</RootProvider>
+        <ThemeProvider>
+          <RootProvider
+            theme={{ enabled: false }}
+            search={{ options: { type: "static", api: SEARCH_INDEX_PATH } }}
+          >
+            {children}
+          </RootProvider>
         </ThemeProvider>
         <Scripts />
       </body>

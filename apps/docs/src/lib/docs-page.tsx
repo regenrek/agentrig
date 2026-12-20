@@ -1,5 +1,6 @@
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { staticFunctionMiddleware } from "@tanstack/start-static-server-functions";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import {
   DocsBody,
@@ -18,6 +19,8 @@ export const loadDocsPage = createServerFn({
   method: "GET",
 })
   .inputValidator((slugs: string[]) => slugs)
+  // Prerendering writes each result to static JSON; the browser reads it instead of calling a server.
+  .middleware([staticFunctionMiddleware])
   .handler(async ({ data: slugs }) => {
     const page = source.getPage(slugs);
     if (!page) throw notFound();

@@ -5,9 +5,7 @@ import {
   useLayoutEffect,
   useState,
 } from "react";
-import { type Theme, setTheme as setThemeServer } from "@/lib/theme";
-
-const LS_KEY = "agentrig-theme";
+import { type Theme, THEME_STORAGE_KEY as LS_KEY } from "@/lib/theme";
 
 type ThemeContextValue = {
   theme: Theme;
@@ -16,21 +14,24 @@ type ThemeContextValue = {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-export function ThemeProvider({
-  initial,
-  children,
-}: {
-  initial: Theme;
-  children: React.ReactNode;
-}) {
-  const [theme, setThemeState] = useState<Theme>(initial);
+function isTheme(value: string | null): value is Theme {
+  return value === "light" || value === "dark" || value === "system";
+}
 
-  useEffect(() => {
-    const stored = localStorage.getItem(LS_KEY) as Theme | null;
-    if (stored && stored !== initial) {
-      setThemeState(stored);
-    }
-  }, [initial]);
+// Read the saved choice before the first layout effect writes the current theme back.
+// The provider renders no theme-dependent markup, so the server value "system" hydrates cleanly.
+function readStoredTheme(): Theme {
+  if (typeof window === "undefined") return "system";
+  try {
+    const stored = localStorage.getItem(LS_KEY);
+    return isTheme(stored) ? stored : "system";
+  } catch {
+    return "system";
+  }
+}
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(readStoredTheme);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -49,8 +50,8 @@ export function ThemeProvider({
 
   useEffect(() => {
     const handler = (event: StorageEvent) => {
-      if (event.key === LS_KEY && event.newValue) {
-        const next = event.newValue as Theme;
+      if (event.key === LS_KEY && isTheme(event.newValue)) {
+        const next = event.newValue;
         if (next !== theme) {
           setThemeState(next);
         }
@@ -63,7 +64,6 @@ export function ThemeProvider({
   const setTheme = (next: Theme) => {
     setThemeState(next);
     localStorage.setItem(LS_KEY, next);
-    setThemeServer({ data: next });
   };
 
   return (
